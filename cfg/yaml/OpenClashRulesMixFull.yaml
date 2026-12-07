@@ -410,7 +410,7 @@ proxy-groups:
   # --- 静态ip代理 ---
   - name: "SRIP"
     type: select
-    url: https://gstatic.com
+    url: https://www.gstatic.com/generate_204
     interval: 300
     proxies:
       - "DIRECT"
