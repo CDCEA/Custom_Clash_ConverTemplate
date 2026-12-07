@@ -28,6 +28,14 @@ proxy-providers:
       # skip-cert-verify: true
       # additional-prefix: "[provider1]"
       # additional-suffix: "test"
+# ==================== 静态自定义节点 Proxies ====================
+proxies:
+  - name: "IP"
+    type: http
+    server: "127.0.0.1"
+    port: 80
+    username: "user"
+    password: "password"
 
 # ==================== 代理策略组 Proxy Groups ====================
 # 策略组候选项和节点注入逻辑与当前 Custom_Clash.ini 保持一致。
@@ -44,6 +52,7 @@ proxy-groups:
       - "JP"
       - "SG"
       - "TW"
+      - "SRIP"
       - "DIRECT"
     use:
       - provider1
@@ -55,6 +64,7 @@ proxy-groups:
     proxies:
       - "US"
       - "USGJ"
+      - "SRIP"
       - "HK"
       - "SG"
       - "JP"
@@ -73,6 +83,7 @@ proxy-groups:
       - "Daly"
       - "HK"
       - "US"
+      - "SRIP"
       - "JP"
       - "SG"
       - "TW"
@@ -86,6 +97,7 @@ proxy-groups:
     url: https://www.gstatic.com/generate_204
     interval: 300
     proxies:
+      - "SRIP"
       - "US"
       - "USGJ"
       - "HK"
@@ -107,6 +119,7 @@ proxy-groups:
     proxies:
       - "US"
       - "USGJ"
+      - "SRIP"
       - "HK"
       - "SG"
       - "JP"
@@ -124,6 +137,7 @@ proxy-groups:
       - "US"
       - "Proxies"
       - "USGJ"
+      - "SRIP"
       - "HK"
       - "SG"
       - "JP"
@@ -139,6 +153,7 @@ proxy-groups:
     proxies:
       - "USGJ"
       - "US"
+      - "SRIP"
       - "HK"
       - "SG"
       - "JP"
@@ -155,6 +170,7 @@ proxy-groups:
     interval: 300
     proxies:
       - "Proxies"
+      - "SRIP"
       - "SG"
       - "HK"
       - "US"
@@ -172,6 +188,7 @@ proxy-groups:
       - "Proxies"
       - "HK"
       - "US"
+      - "SRIP"
       - "JP"
       - "SG"
       - "TW"
@@ -187,6 +204,7 @@ proxy-groups:
       - "Proxies"
       - "HK"
       - "US"
+      - "SRIP"
       - "JP"
       - "SG"
       - "TW"
@@ -202,6 +220,7 @@ proxy-groups:
       - "DIRECT"
       - "Proxies"
       - "HK"
+      - "SRIP"
       - "US"
       - "JP"
       - "SG"
@@ -219,6 +238,7 @@ proxy-groups:
       - "Proxies"
       - "HK"
       - "US"
+      - "SRIP"
       - "JP"
       - "SG"
       - "TW"
@@ -250,6 +270,7 @@ proxy-groups:
       - "Proxies"
       - "HK"
       - "US"
+      - "SRIP"
       - "JP"
       - "SG"
       - "TW"
@@ -303,6 +324,7 @@ proxy-groups:
       - "Proxies"
       - "USGJ"
       - "US"
+      - "SRIP"
       - "HK"
       - "JP"
       - "SG"
@@ -369,6 +391,7 @@ proxy-groups:
       - "DIRECT"
       - "HK"
       - "US"
+      - "SRIP"
       - "JP"
       - "SG"
       - "TW"
@@ -382,6 +405,14 @@ proxy-groups:
     interval: 300
     proxies:
       - "Final"
+      - "DIRECT"
+      
+  # --- 静态ip代理 ---
+  - name: "SRIP"
+    type: select
+    url: https://gstatic.com
+    interval: 300
+    proxies:
       - "DIRECT"
 
   # --- 地区测速策略组 ---
