@@ -413,7 +413,7 @@ proxy-groups:
     url: https://www.gstatic.com/generate_204
     interval: 300
     proxies:
-      - "REJECT"
+      - "USGJ"
 
   # --- 地区测速策略组 ---
   - name: "HK"
