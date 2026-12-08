@@ -104,6 +104,7 @@ proxy-groups:
       - "SG"
       - "JP"
       - "TW"
+      - "Daly"
       - "Proxies"
       - "TS1"
       - "TS2"
@@ -445,7 +446,7 @@ proxy-groups:
 
   - name: "JP"
     type: select
-    filter: '(🇯🇵|日本|川日|东京|大阪|泉日|埼玉|沪日|深日|(?<!尼|-)日|\bJP(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|Japan|JAPAN|JPN|NRT|HND|KIX|TYO|OSA|关西|Kansai|KANSAI)'
+    filter: '日本'
     use:
       - provider1
     url: https://www.gstatic.com/generate_204
@@ -533,11 +534,11 @@ rules:
   - "GEOSITE,category-social-media-!cn,社交媒体"
   - "GEOSITE,onedrive,OneDrive"
   - "GEOSITE,openai,ChatGPT"
-  - "RULE-SET,Anthropic-Extra,Claude"
-  - "GEOSITE,anthropic,Claude"
-  - "DOMAIN-KEYWORD,datadog,Claude"
-  - "DOMAIN-KEYWORD,sentry,Claude"
-  - "DOMAIN-KEYWORD,sift,Claude"
+  # - "RULE-SET,Anthropic-Extra,Claude"
+  # - "GEOSITE,anthropic,Claude"
+  # - "DOMAIN-KEYWORD,datadog,Claude"
+  # - "DOMAIN-KEYWORD,sentry,Claude"
+  # - "DOMAIN-KEYWORD,sift,Claude"
   - "GEOSITE,google-gemini,Gemini"
   - "GEOSITE,category-ai-!cn,AI服务"
   - "GEOSITE,github,GitHub"
