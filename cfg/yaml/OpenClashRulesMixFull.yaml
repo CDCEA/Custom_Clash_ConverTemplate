@@ -31,12 +31,11 @@ proxy-providers:
 # ==================== 静态自定义节点 Proxies ====================
 proxies:
   - name: "IP"
-    type: socks5
+    type: http
     server: "127.0.0.1"      # 保留占位，真实 IP 在路由器本地注入
     port: 80
     username: "user"
     password: "password"
-    udp: true
     dialer-proxy: "Transit"  # 关键：指向下方新增的前置中转组
 
 # ==================== 代理策略组 Proxy Groups ====================
