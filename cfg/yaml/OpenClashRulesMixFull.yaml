@@ -31,11 +31,13 @@ proxy-providers:
 # ==================== 静态自定义节点 Proxies ====================
 proxies:
   - name: "IP"
-    type: http
-    server: "127.0.0.1"
+    type: socks5
+    server: "127.0.0.1"      # 保留占位，真实 IP 在路由器本地注入
     port: 80
     username: "user"
     password: "password"
+    udp: true
+    dialer-proxy: "Transit"  # 关键：指向下方新增的前置中转组
 
 # ==================== 代理策略组 Proxy Groups ====================
 # 策略组候选项和节点注入逻辑与当前 Custom_Clash.ini 保持一致。
@@ -414,7 +416,22 @@ proxy-groups:
     url: https://www.gstatic.com/generate_204
     interval: 300
     proxies:
+      - "IP"
+      - "REJECT"
+
+  # --- 链式代理前置中转（供静态IP拨号使用） ---
+  - name: "Transit"
+    type: select
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    proxies:
+      - "HK"
+      - "US"
       - "USGJ"
+      - "SG"
+      - "JP"
+      - "TW"
+      - "Daly"
 
   # --- 地区测速策略组 ---
   - name: "HK"
